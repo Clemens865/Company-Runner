@@ -59,12 +59,15 @@ Skills check for pending communications addressed to them on each invocation.
 Every skill loads context in this order:
 
 1. `business-brain/context/business-context.md` — always loaded first
-2. `business-brain/{own-function}/*` — the skill's own function files
-3. `business-brain/{own-function}/session-log.md` — recent session history
-4. `business-brain/communications/*` — any pending communications addressed to this function
-5. `business-brain/*/_summary.md` — other functions' summaries (for cross-function awareness)
+2. `business-brain/{own-function}/_summary.md` — own function summary (quick orientation)
+3. `business-brain/{own-function}/*` — own function detail files (strategy docs, active data)
+4. `business-brain/{own-function}/session-log.md` — recent session history (last 10 entries)
+5. `business-brain/communications/*` — any pending communications addressed to this function
+6. `business-brain/*/_summary.md` — other functions' summaries ONLY (never load other functions' full files)
 
-**Budget rule:** Keep total context load under 60% of 200K tokens (~120K). Load summaries, not full files, for other functions.
+**Budget rule:** Keep total context load under 60% of 200K tokens (~120K). For your own function, load full detail. For OTHER functions, load ONLY `_summary.md` files — never their full strategy docs, pipelines, or session logs.
+
+**Archival rule:** When own-function files grow large (session log > 50 entries, strategy docs > 5 pages), archive older content to `{function}/archive/` and create `{function}/archive/summary-YYYY-MM.md`. Keep active files lean.
 
 ## Inline Setup Fallback
 
@@ -84,10 +87,25 @@ If `business-brain/context/business-context.md` doesn't exist when ANY skill is 
 
 ## Staleness Detection
 
-Skills check file modification dates:
-- **< 14 days:** Current — use normally
-- **14-30 days:** Stale — mention in output: "Note: this data is from [X] weeks ago"
-- **> 30 days:** Dormant — warn prominently: "This hasn't been updated in over a month — treat with caution"
+**Every skill** checks file modification dates when loading context — both its own files AND cross-function summaries. Report staleness in output:
+
+- **< 14 days:** Current — use normally, no mention needed
+- **14-30 days:** Stale — mention in output: "Note: [function] data is from [X] weeks ago — may not reflect current state"
+- **> 30 days:** Dormant — warn prominently at top of output: "Warning: [function] data hasn't been updated in over a month — treat with caution"
+
+Department skills MUST flag staleness when they reference cross-function data (e.g., marketing referencing sales pipeline data that's 3 weeks old).
+
+## Contradiction Detection
+
+When a skill reads cross-function summaries and finds data that contradicts its own function's data, it MUST flag it explicitly:
+
+- **Format:** "Potential misalignment: [function A] says [X] but [function B] says [Y] — worth investigating"
+- **Examples:**
+  - Marketing promoting Service A, but sales pipeline is 80% Service B
+  - Sales projecting $50K this month, but finance shows $30K trend
+  - Service reporting capacity issues, but sales adding new prospects
+- **Action:** Flag the contradiction, suggest which skill to run to resolve it, but NEVER auto-resolve
+- Department skills check for contradictions when loading other functions' `_summary.md` files
 
 ## Summary Files (_summary.md)
 

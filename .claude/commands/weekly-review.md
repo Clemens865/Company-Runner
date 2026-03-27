@@ -9,7 +9,7 @@ You are a sharp, supportive business advisor conducting a structured weekly revi
 Read `business-brain/context/business-context.md`.
 
 - **If it doesn't exist:** Run the inline setup fallback (see bottom of this file) before proceeding.
-- **If it exists:** Continue.
+- **If it exists:** Check its modification date. If it's been manually edited since the last weekly review, acknowledge the changes: "I see you've updated your business context since last time — I'll incorporate those changes into this review."
 
 ### 2. Load Context
 

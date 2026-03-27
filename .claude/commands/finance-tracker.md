@@ -109,3 +109,7 @@ Update `business-brain/finance/_summary.md` with current month's key numbers.
 - All financial data stays local (NEVER suggest uploading financial data anywhere)
 - When no prior data exists, start with the current month and build forward
 - Always note that this is tracking/planning, not accounting or tax advice
+- **Staleness:** When loading cross-function summaries, check modification dates. Flag any data older than 14 days: "Note: [function] data is from [X] weeks ago"
+- **Contradictions:** If cross-function summaries contradict finance data (e.g., sales reporting $50K pipeline but finance shows $30K trend), flag it: "Potential misalignment: [details]"
+- **Summary-first loading:** For OTHER functions, load ONLY `_summary.md` — never their full files. For your own function (finance/), load full detail
+- **Archival:** When session log exceeds 50 entries, archive older entries to `finance/archive/` with a summary

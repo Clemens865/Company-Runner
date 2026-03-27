@@ -106,3 +106,7 @@ When reviewing the pipeline, prominently flag:
 - Pipeline updates are cumulative — never lose prospect history
 - Suggest cross-function implications but NEVER auto-execute
 - When no prior data exists, help the user build their first pipeline entry
+- **Staleness:** When loading cross-function summaries, check modification dates. Flag any data older than 14 days: "Note: [function] data is from [X] weeks ago"
+- **Contradictions:** If cross-function summaries contradict sales data (e.g., marketing promoting services not in pipeline, finance revenue not matching closed deals), flag it: "Potential misalignment: [details]"
+- **Summary-first loading:** For OTHER functions, load ONLY `_summary.md` — never their full files. For your own function (sales/), load full detail
+- **Archival:** When session log exceeds 50 entries, archive older entries to `sales/archive/` with a summary

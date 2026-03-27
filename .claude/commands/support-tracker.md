@@ -114,3 +114,7 @@ Update `business-brain/support/_summary.md` with open issues count, common theme
 - Customer data stays local — NEVER suggest sharing customer details externally
 - Response templates should be editable — present as starting points, not final answers
 - When no prior data exists, help log the first issue or build the initial FAQ
+- **Staleness:** When loading cross-function summaries, check modification dates. Flag any data older than 14 days: "Note: [function] data is from [X] weeks ago"
+- **Contradictions:** If cross-function summaries contradict support data (e.g., recurring support issues not reflected in service quality tracking), flag it: "Potential misalignment: [details]"
+- **Summary-first loading:** For OTHER functions, load ONLY `_summary.md` — never their full files. For your own function (support/), load full detail
+- **Archival:** When session log exceeds 50 entries, archive older entries to `support/archive/` with a summary

@@ -95,3 +95,7 @@ Update `business-brain/service/_summary.md` with active client count, at-risk de
 - Flag at-risk deliveries prominently — this is the most critical function
 - Client data stays local — NEVER suggest sharing client details externally
 - When no prior data exists, help set up the first client tracking entry
+- **Staleness:** When loading cross-function summaries, check modification dates. Flag any data older than 14 days: "Note: [function] data is from [X] weeks ago"
+- **Contradictions:** If cross-function summaries contradict service data (e.g., sales closing new deals but service is at capacity), flag it: "Potential misalignment: [details]"
+- **Summary-first loading:** For OTHER functions, load ONLY `_summary.md` — never their full files. For your own function (service/), load full detail
+- **Archival:** When session log exceeds 50 entries, archive older entries to `service/archive/` with a summary

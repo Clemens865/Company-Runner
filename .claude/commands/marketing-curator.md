@@ -119,3 +119,7 @@ When no prior data exists, acknowledge it and work from business-context.md:
 - Session overrides are temporary — never modify permanent files for a one-off request
 - Suggest cross-function implications but NEVER auto-execute them
 - Keep context load under 20K tokens for this skill's own files
+- **Staleness:** When loading cross-function summaries, check modification dates. Flag any data older than 14 days: "Note: [function] data is from [X] weeks ago"
+- **Contradictions:** If cross-function summaries contradict marketing data (e.g., sales pipeline misaligned with campaign focus), flag it: "Potential misalignment: [details]"
+- **Summary-first loading:** For OTHER functions, load ONLY `_summary.md` — never their full files. For your own function (marketing/), load full detail
+- **Archival:** When session log exceeds 50 entries, archive older entries to `marketing/archive/` with a summary

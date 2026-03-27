@@ -36,6 +36,12 @@ Produce a comprehensive audit with ALL of these sections:
 *Audit Date: [date]*
 *Data Coverage: [which functions have data, which are empty]*
 
+## Knowledge Base Health
+- **Total Files:** [count all files in business-brain/]
+- **Active Functions:** [count functions with data] / [total function folders]
+- **Target:** 15+ files across 3+ functions by day 30
+- **Status:** [On track / Needs attention / Early stage]
+
 ## Executive Summary
 [3-5 bullet points — the most important things the business owner needs to know RIGHT NOW]
 
