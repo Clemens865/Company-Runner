@@ -13,10 +13,10 @@ After three months of use, the system knows your brand voice, customer patterns,
 ```
 USER (Solopreneur)
     |
-    | Invokes: /weekly-review  /marketing  /sales  /ceo-audit
+    | Invokes: /company-setup  /weekly-review  /marketing-curator  /ceo-audit ...
     |
     v
-SKILLS LAYER (Skill files in .claude/)
+SKILLS LAYER (.claude/commands/)
     |
     | Each skill reads and writes to shared knowledge base
     |
@@ -24,12 +24,47 @@ SKILLS LAYER (Skill files in .claude/)
 DOCUMENTATION LAYER (business-brain/)
     |-- context/business-context.md
     |-- reviews/YYYY-MM-DD.md
-    |-- marketing/, sales/, operations/, strategy/
+    |-- marketing/, sales/, finance/, service/, support/
     |-- communications/ (inter-skill coordination)
+    |-- ceo/ (audits, revops reports)
     |
     v
 GIT (implicit audit trail, versioning, rollback)
 ```
+
+## Skills
+
+### Getting Started
+| Skill | Description |
+|-------|-------------|
+| `/company-setup` | Conversational onboarding — asks 8 questions, creates your `business-brain/` folder and business context |
+
+### Core Operations
+| Skill | Description |
+|-------|-------------|
+| `/weekly-review` | Structured weekly business review with trend analysis, pattern detection, and compounding insights |
+| `/marketing-curator` | Content strategy, brand voice management, campaign planning, engagement tracking |
+| `/sales-tracker` | Pipeline management, prospect tracking, follow-up alerts, win/loss analysis |
+| `/finance-tracker` | Revenue tracking, expense categorization, monthly summaries, trend analysis |
+| `/service-curator` | Client delivery tracking, milestone management, at-risk detection |
+| `/support-tracker` | Customer issue tracking, FAQ building, response templates, pattern analysis |
+
+### Strategic
+| Skill | Description |
+|-------|-------------|
+| `/ceo-audit` | Cross-function strategic audit — health check, insights, and recommendations across all business functions |
+| `/revops-tracker` | Revenue operations — pipeline-to-delivery alignment, revenue leak detection, cross-function analysis |
+| `/hr-scout` | Capability gap analysis — identifies underused functions and recommends skills to fill gaps |
+
+## Quick Start
+
+1. **Install:** Copy this repo into your Claude Code project
+2. **Set up:** Run `/company-setup` — takes ~10-15 minutes
+3. **First review:** Run `/weekly-review` — your AI chief of staff delivers a structured business review
+4. **Build knowledge:** Use specialist skills as needed — each one reads and writes to the shared knowledge base
+5. **Audit:** Run `/ceo-audit` monthly for cross-function strategic insights
+
+Any skill can be run independently, in any order. If you skip setup, any skill will run a quick 5-question inline setup first.
 
 ## Key Differentiators
 
@@ -37,25 +72,17 @@ GIT (implicit audit trail, versioning, rollback)
 - **Compounding knowledge** — Every use makes future outputs better
 - **Human-readable** — All data is markdown files you own and can read
 - **Git-native governance** — Free audit trail, versioning, rollback, EU AI Act-ready
-
-## Roadmap
-
-| Phase | What | Timeline |
-|-------|------|----------|
-| **Phase 1: MVP** | `/company-setup` + `/weekly-review` | Week 1 |
-| **Phase 2: V1** | Knowledge base + first specialist skills (`/marketing-curator`) | Weeks 2-4 |
-| **Phase 3: V2** | Full function skills + `/ceo-audit` | Weeks 5-8 |
-| **Phase 4: V3** | Diagnostic engine + simulation | Month 3+ |
+- **Independent skills** — Use any skill ad-hoc, no required pipeline or execution order
 
 ## Project Structure
 
 ```
-.claude/commands/     # Lazy-fetch workflow commands
-blueprints/           # YAML workflow definitions
+.claude/commands/     # Company Runner skills (the product)
+business-brain/       # Your business knowledge base (created by /company-setup)
+CONVENTIONS.md        # Shared conventions all skills follow
 docs/
   idea-scout/         # Market research dossier
   prd/                # Product Requirements Document
-hooks/                # Claude Code event hooks
 ```
 
 ## Documentation
@@ -63,12 +90,7 @@ hooks/                # Claude Code event hooks
 - [Product Requirements Document](docs/prd/PRD.md)
 - [Market Research Summary](docs/idea-scout/summary.md)
 - [Architecture Sketch](docs/prd/architecture-sketch.md)
-- [User Journeys](docs/prd/user-journeys.md)
-- [Risk Matrix](docs/prd/risks-and-priorities.md)
-
-## Status
-
-**Phase: Pre-implementation.** Research and PRD complete. Ready to build the MVP — `/company-setup` and `/weekly-review` skills.
+- [Conventions](CONVENTIONS.md)
 
 ## License
 
